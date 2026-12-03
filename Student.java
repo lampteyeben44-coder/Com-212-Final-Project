@@ -1,0 +1,54 @@
+/*Final Project
+ * Ayaan, Eb, Sophia
+ */
+public class Student {
+	private String lastName;
+	private String emailLogin;
+	private int SSN;
+	private int studentNumber;
+	private double averageScore;
+	IdeaQueue lastTenIdeas;
+	
+	//constructor
+	public Student(String lName, String email, int ssn, int studNum) {
+		lastName = lName;
+		emailLogin = email;
+		SSN = ssn;
+		studentNumber = studNum;
+	}
+	
+	//mutator and accessor methods
+	public String getLastName() {
+		return lastName;
+	}
+	
+	public void setLastName(String lName) {
+		lastName = lName;
+	}
+	
+	public String getEmailLogin() {
+		return emailLogin;
+	}
+	
+	public void setEmailLogin(String email) {
+		emailLogin = email;
+	}
+	
+	public int getSSN(){
+		return SSN;
+	}
+	
+	public void setSSN(int ssn) {
+		SSN = ssn;
+	}
+	
+	public int getStudentNumber() {
+		return studentNumber;
+	}
+	
+	public void setStudentNumber(int studNum) {
+		studentNumber = studNum;
+	}
+	
+	//getAverageScore method- divide rating from the 10 ideas by 10
+}
