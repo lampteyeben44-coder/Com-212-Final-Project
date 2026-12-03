@@ -1,0 +1,102 @@
+// Stores up to 511 ideas in order of quality, with the highest stored to the front/top
+
+ public class IdeaHeap {
+	// This implementation consists of an array of nodes, and an integer
+	private Idea[] h; // Stores the nodes
+	private int n; // Tracks how many nodes are being stored
+	
+	public Heap(){
+		// Initialize both instance variables
+		h = new Idea[511];
+		n = 0;
+	}
+	 
+	
+	public boolean isEmptyHeap(){
+		// An empty heap has no elements, simply return if n is zero.
+		return n == 0;
+	}
+
+    public boolean isFull(){
+        return n == 511;
+    }
+	 
+	public Idea findMin(){
+		// The minimum value is at the front, unless the heap has no elements
+		if (n == 0){
+			return null; // if empty, minimum value is null
+		}
+		return h[0];
+	}
+	 
+	public void deleteMin(){
+		// Check if n is less than or equal to 1, in which case it should be set to zero
+		if (n <= 1){
+			n = 0;
+		}
+		// Otherwise...
+		else{
+			// Swap the front and back element, decrement n by 1
+			int swap; // Used later to contain the child to swap with
+			n--;
+			Idea temp = h[n];
+			h[n] = h[0];
+			h[0] = temp;
+			int i = 0; // Used to determine the current index of element being moved
+
+			// Only continue looping if a child exists
+			while (((2*i+1) < n)){
+				swap = 2*i+1; // Start with the left child
+
+				// If the right child exists and is smaller than the left child
+				if ( (2*i+2) < n && h[2*i+2].getIdeaRating() < h[2*i+1].getIdeaRating()){
+					swap = 2*i+2; // Swap with the right child instead of the left
+				}
+
+				// If the Idea being brought down is already smaller than the smallest child
+				if (h[i].getIdeaRating() < h[swap].getIdeaRating()){
+					break; // Stop the loop
+				}
+
+				// Otherwise, swap with the smaller child
+				temp = h[swap];
+				h[swap] = h[i];
+				h[i] = temp;
+				i = swap;
+			}
+		}
+		
+
+		
+	} 
+	
+	public void insert(Idea x){
+		// If there are no elements in the heap, add at the first index
+		if (n == 0){
+			n++; // Increment by 1 when adding an idea
+			h[0] = x;
+		}
+
+		// If there are elements, add the new element to the back
+		else if (n < 511){
+			h[n] = x; // Add to the end
+			int i = n; // Keep track of the index
+			n++; // Increment the number of elements by 1
+			
+			// As long as the index being checked is greater than zero and the idea rating is smaller than its parent
+			while (i > 0 && h[i].getIdeaRating() < h[(i-1)/2].getIdeaRating()){
+				h[i] = h[(i-1)/2]; // Swap the idea and the parent
+				h[(i-1)/2] = x;
+				i = (i-1)/2;
+			}
+		}
+
+        else {
+            System.out.println("Too many ideas in the database! Please sell one to make room")
+        }
+		
+		
+	}
+
+	
+}
