@@ -50,5 +50,7 @@ public class Student {
 		studentNumber = studNum;
 	}
 	
-	//getAverageScore method- divide rating from the 10 ideas by 10
+	//getAverageScore method- divide rating from the 
+	
+	//s10 ideas by 10
 }
