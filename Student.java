@@ -6,6 +6,8 @@ public class Student {
 	private String emailLogin;
 	private int SSN;
 	private int studentNumber;
+	private Student Right;
+	private Student Left;
 	private double averageScore;
 	IdeaQueue lastTenIdeas;
 	
@@ -49,7 +51,22 @@ public class Student {
 	public void setStudentNumber(int studNum) {
 		studentNumber = studNum;
 	}
+
+	public Student getRight() {
+		return Right;
+	}
+	public void setRight(Student next) {
+		this.Right = next;
+	}
 	
+	public Student getLeft() {
+		return Left;
+	}
+	public void setLeft(Student next) {
+		this.Left = next;
+	}
+	
+
 	//getAverageScore method- divide rating from the 
 	
 	//s10 ideas by 10
