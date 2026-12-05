@@ -42,13 +42,11 @@ public class IdeaQueue {
 				if (tail == 0){ //to make sure when tail is at 0, it wraps around to the end
 					tail = 10;
 					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
-
 				} else {
 					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
 				}
 				tail = tail - 1;	
 			}
-	
 		}
 	}
 
