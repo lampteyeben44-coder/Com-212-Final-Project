@@ -8,8 +8,7 @@ public class Student {
 	private int studentNumber;
 	private Student Right;
 	private Student Left;
-	private double averageScore;
-	IdeaQueue lastTenIdeas;
+	private IdeaQueue lastTenIdeas;
 	
 	//constructor
 	public Student(String lName, String email, int ssn, int studNum) {
@@ -65,9 +64,15 @@ public class Student {
 	public void setLeft(Student next) {
 		this.Left = next;
 	}
-	
+
+	public void getIdeas(){
+		lastTenIdeas.printQueue();
+	}
 
 	//getAverageScore method- divide rating from the 
-	
-	//s10 ideas by 10
+	public double getAverageScore(){
+		return lastTenIdeas.getAverageScore();
+		}
 }
+		
+

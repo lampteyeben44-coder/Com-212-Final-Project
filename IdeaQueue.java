@@ -48,9 +48,16 @@ public class IdeaQueue {
 				}
 				tail = tail - 1;	
 			}
-
-
 	
 		}
+	}
+
+	//avegraeRating method
+	public double getAverageScore(){
+		double total = 0;
+		for (int i = 0; i < n; i++){
+			total = total + ideaArray[i].getIdeaRating();
+		}
+		return total / n;
 	}
 }
