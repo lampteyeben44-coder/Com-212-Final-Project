@@ -1,0 +1,46 @@
+Document ideas about what methods should be included in the final project, and how to implement them.
+
+
+addStudent():
+    Ask the user for the information about the student they wish to add.
+    Add the student to the student hash and student BST
+
+displayStudent():
+    Access the student by their SSN, display information
+
+deleteStudent():
+    Could be an option after displaying the student
+    Given a student's SSN, delete this student from the hash and from the BST
+
+changeEmail():
+    Could be an option after displaying the student
+    student.setEmail("New email provided by the user")
+
+changeLogin():
+    Could be an option after displaying the student
+    student.setLogin("New login provided by the user")
+
+printAllStudents():
+    Call traverse in the student BST
+
+studentLookup():
+    Look up a student by student number
+
+addIdea():
+    Ask the user for the relevent information
+    Add the idea to the corresponding student IdeaQueue, the IdeaHeap and the IdeaList
+
+sellIdea():
+    Delete the best idea from the idea IdeaHeap
+
+bestIdea():
+    Display the best idea, by accessing the front of the idea IdeaHeap
+
+searchIdea():
+    By idea number, search within the IdeaList for a specific idea
+
+deleteIdeaFromList():
+    Delete an idea, by idea number, from the list of all ideas
+
+saveQuit():
+    Save and quit, serialize the info, close the program
