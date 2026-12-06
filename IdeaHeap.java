@@ -5,7 +5,7 @@
 	private Idea[] h; // Stores the nodes
 	private int n; // Tracks how many nodes are being stored
 	
-	public Heap(){
+	public IdeaHeap(){
 		// Initialize both instance variables
 		h = new Idea[511];
 		n = 0;
