@@ -13,7 +13,7 @@ public class IdeaList{
 	private int n;
 	
 	
-	public List(){
+	public IdeaList(){
 		// Initialize both to create an empty list, one with no first idea and no elements
 		head = null;
 		n = 0;
@@ -46,7 +46,7 @@ public class IdeaList{
 
 	
 	
-	public Idea searchRemove(int ideaNum){
+	public Idea searchRemove(int ideanum){
 		// Since we need to "hold on" to the parent idea, loop through by checking
 		//   temp.getNext() rather than temp itself.
 		
