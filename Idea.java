@@ -3,6 +3,7 @@
  */
 
 public class Idea {
+	private static int nextIdeaNumber = 0;
 	private int ideaNumber;
 	private int submitterSSN;
 	private String description;
@@ -15,7 +16,7 @@ public class Idea {
 		submitterSSN = SSN;
 		description = desc;
 		ideaRating = rating;
-		this.ideaNumber = ideaNumber;
+		this.ideaNumber = nextIdeaNumber++;
 	}
 	
 	//accessor and mutator methods
