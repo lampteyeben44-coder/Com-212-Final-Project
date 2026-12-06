@@ -92,7 +92,7 @@
 		}
 
         else {
-            System.out.println("Too many ideas in the database! Please sell one to make room")
+            System.out.println("Too many ideas in the database! Please sell one to make room");
         }
 		
 		
