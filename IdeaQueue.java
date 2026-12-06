@@ -4,12 +4,12 @@
 
 public class IdeaQueue {
 	private Idea[] ideaArray = new Idea[10];
-	private int front;
+	private int tail; //keeps track of the most recent idea added
 	private int n; // keep track of number of elements in the array
 
 	// constructor
 	public IdeaQueue() {
-		this.front = 0;
+		this.tail = 0;
 		this.n = 0;
 	}
 
@@ -18,26 +18,44 @@ public class IdeaQueue {
 		return n == 0;
 	}
 
-	// front() method returns the element in front
-	public Idea front() {
-		return ideaArray[front];
+	// newestIdea() method returns the element at the tail which is the most recent idea added
+	public Idea newestIdea() {
+		return ideaArray[tail];
 	}
 
-	// enqueue() method adds an element to the end of the array
+	// enqueue() method adds an element to the end of the array and when the array is full, it wraps around to the beginning of the array and writes over the oldest element
 	public void enqueue(Idea x) {
-		int tail = (front + n) % 100;
 		ideaArray[tail] = x;
-		n = n + 1;
+		tail = (tail + 1) % 10;
+		if (n < 10) {  // to make sure that even if the array is alrdy full and they keep adding, n stays at 10.
+			n = n + 1;
+		}
 	}
 
-	// dequeue() removes and returns the element in front
-	public Idea dequeue() {
-		Idea temp = ideaArray[front];
-		front = (front + 1) % 100;
-		n = n - 1;
-		return temp;
+	//printQueue() method prints elements in the queue from the most recent to the oldest
+	public void printQueue() {
+		if (isEmpty()) {
+			System.out.println("The queue is empty.");
+		} else {
+			System.out.println("Ideas(Newest to Oldest):");
+			for (int i = n; i > 0; i--) { 
+				if (tail == 0){ //to make sure when tail is at 0, it wraps around to the end
+					tail = 10;
+					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
+				} else {
+					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
+				}
+				tail = tail - 1;	
+			}
+		}
 	}
 
-	
-
+	//avegraeRating method
+	public double getAverageScore(){
+		double total = 0;
+		for (int i = 0; i < n; i++){
+			total = total + ideaArray[i].getIdeaRating();
+		}
+		return total / n;
+	}
 }

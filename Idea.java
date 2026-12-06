@@ -7,6 +7,7 @@ public class Idea {
 	private int submitterSSN;
 	private String description;
 	private int ideaRating;
+	private Idea next;
 	
 	
 	//constructor to instantiate the variables
@@ -44,5 +45,12 @@ public class Idea {
 	
 	public int getIdeaNumber() {
 		return ideaNumber;
+	}
+
+	public Idea getNext() {
+		return next;
+	}
+	public void setNext(Idea next) {
+		this.next = next;
 	}
 }
