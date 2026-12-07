@@ -1,6 +1,6 @@
 
 public class StudentBST {
-    private StudentNode root;
+    private Student root;
     private int n;
 
     // Initialising instance variables
@@ -25,7 +25,7 @@ public class StudentBST {
 
         if (key >= 0 && key < 10000) {
             if (search(key) == null) {
-                StudentNode newNode = new StudentNode(s);
+                Student newNode = s;
                 root = insert2(root, newNode);
                 n++;
                 return true;
@@ -35,12 +35,12 @@ public class StudentBST {
     }
 
     // Recursive helper method for insertion
-    private StudentNode insert2(StudentNode current, StudentNode newNode) {
+    private Student insert2(Student current, Student newNode) {
         if (current == null) {
             return newNode;
         }
 
-        if (newNode.getKey() < current.getKey()) {
+        if (newNode.getSSN() < current.getSSN()) {
             current.setLeft(insert2(current.getLeft(), newNode));
         }
         else {
@@ -51,14 +51,14 @@ public class StudentBST {
     }
 
     // Searches for a student using their student number
-    public Student search(int key) {
-        StudentNode current = root;
+    public Student search(int ssn) {
+        Student current = root;
 
         while (current != null) {
-            if (key == current.getKey()) {
-                return current.getStudent();
+            if (ssn == current.getSSN()) {
+                return current;
             }
-            else if (key < current.getKey()) {
+            else if (ssn < current.getSSN()) {
                 current = current.getLeft();
             }
             else {
@@ -69,8 +69,8 @@ public class StudentBST {
     }
 
     // Returns a student's email login
-    public String searchEmail(int key) {
-        Student s = search(key);
+    public String searchEmail(int ssn) {
+        Student s = search(ssn);
 
         if (s != null) {
             return s.getEmailLogin();
@@ -79,11 +79,11 @@ public class StudentBST {
     }
 
     // Deletes a student using their student number
-    public Student delete(int key) {
-        Student s = search(key);
+    public Student delete(int studNum) {
+        Student s = search(studNum);
 
         if (s != null) {
-            root = delete2(root, key);
+            root = delete2(root, studNum);
             n--;
         }
 
@@ -91,16 +91,16 @@ public class StudentBST {
     }
 
     // Recursive helper method for deletion
-    private StudentNode delete2(StudentNode current, int key) {
+    private Student delete2(Student current, int studNum) {
         if (current == null) {
             return null;
         }
 
-        if (key < current.getKey()) {
-            current.setLeft(delete2(current.getLeft(), key));
+        if (studNum < current.getStudentNumber()) {
+            current.setLeft(delete2(current.getLeft(), studNum));
         }
-        else if (key > current.getKey()) {
-            current.setRight(delete2(current.getRight(), key));
+        else if (studNum > current.getStudentNumber()) {
+            current.setRight(delete2(current.getRight(), studNum));
         }
         else {
             // No left child
@@ -114,7 +114,7 @@ public class StudentBST {
             }
 
             // Two children
-            StudentNode successor = current.getRight();
+            Student successor = current.getRight();
 
             while (successor.getLeft() != null) {
                 successor = successor.getLeft();
@@ -123,7 +123,7 @@ public class StudentBST {
             current.setStudent(successor.getStudent());
 
             current.setRight(delete2(current.getRight(),
-                                     successor.getKey()));
+                                     successor.getStudentNumber()));
         }
 
         return current;
@@ -136,13 +136,13 @@ public class StudentBST {
     }
 
     // Recursive in-order traversal
-    private void traverse2(StudentNode current) {
+    private void traverse2(Student current) {
         if (current != null) {
             traverse2(current.getLeft());
 
             Student s = current.getStudent();
 
-            System.out.printf(s.getStudentNumber(), s.getLastName(), s.getSSN(), s.getAverageScore());
+            System.out.print(s.getStudentNumber() + "\t" + s.getLastName() + "\t" + s.getSSN() + "\t" + s.getAverageScore());
 
             traverse2(current.getRight());
         }
