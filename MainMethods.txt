@@ -1,6 +1,55 @@
 Document ideas about what methods should be included in the final project, and how to implement them.
 
 
+Main class
+
+Needed vars/objects:
+    private IdeaList ideaList;
+    private IdeaHeap ideaHeap;
+    private StudentBST studentBST;
+    private StudentHash studentHash;
+    private int ideaNum;
+
+
+main method:
+    // Some sort of welcome to the program
+    System.out.println("Hello! This program...");
+    System.out.println("Please type the number corresponding to the action you would like to take");
+    System.out.println("1.  Add a student record \n
+                        2.  Access a student record \n
+                        3.  Print all student records \n
+                        4.  Lookup a student by their student number \n
+                        5.  Add a new idea \n
+                        6.  Sell an idea \n
+                        7.  Display the best idea \n
+                        8.  Search for an idea by its idea number \n
+                        9.  Delete an idea from the idea repository \n
+                        10. Save and quit the program \n
+                        Please type a number, then press enter: );
+
+    // If the user accesses a student record:
+    System.out.println(" What would you like to do with this student's record? \n
+                        1. Delete this student's record \n
+                        2. Change this student's email \n
+                        3. Change this student's login \n
+                        4. Back to main menu \n
+                        Please type a number, then press enter: );
+
+    // If the user types a number that does not correspond to an option, or types a non-number character:
+    System.out.println("That option is not valid. Please type a number, then press enter: ")
+
+
+    // If the user saves and quits:
+    System.out.println("Thank you for using the program. Goodbye!");
+
+
+
+
+
+
+
+Methods
+
 addStudent():
     Ask the user for the information about the student they wish to add.
     Add the student to the student hash and student BST
