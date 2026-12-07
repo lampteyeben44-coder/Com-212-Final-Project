@@ -13,7 +13,7 @@ public class IdeaList{
 	private int n;
 	
 	
-	public List(){
+	public IdeaList(){
 		// Initialize both to create an empty list, one with no first idea and no elements
 		head = null;
 		n = 0;
