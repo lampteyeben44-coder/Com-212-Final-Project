@@ -79,8 +79,8 @@ public class MainHelper implements Serializable{
         ideaList.insert(idea);
         ideaHeap.insert(idea);
         studentArray.search(idea.getSSN()).addIdea(idea);
-        // Also add to the relevant student
         
+        ideaNumber ++;
     }
 
     public Idea searchIdea(int ideaNumber){
