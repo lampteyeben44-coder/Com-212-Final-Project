@@ -120,7 +120,7 @@ public class StudentBST {
                 successor = successor.getLeft();
             }
 
-            current.setStudent(successor.getStudent());
+            current = successor;
 
             current.setRight(delete2(current.getRight(),
                                      successor.getStudentNumber()));
@@ -140,7 +140,7 @@ public class StudentBST {
         if (current != null) {
             traverse2(current.getLeft());
 
-            Student s = current.getStudent();
+            Student s = current;
 
             System.out.print(s.getStudentNumber() + "\t" + s.getLastName() + "\t" + s.getSSN() + "\t" + s.getAverageScore());
 
