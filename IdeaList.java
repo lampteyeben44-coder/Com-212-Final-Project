@@ -1,5 +1,5 @@
 // Stores all ideas as a linked list.
-
+import java.io.*;
 
 
 // the method to get the number of the idea is called:
