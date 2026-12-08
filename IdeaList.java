@@ -52,14 +52,15 @@ public class IdeaList{
 		
 		Idea temp = head;
 		if (head != null){ // If head is not null...
-            n--; // Since removing, decrease n
 			if (head.getIdeaNumber() == ideanum){ // If head matches ideanum...
+				n--; // Since removing, decrease n
 				head = head.getNext(); // Set head to next
 				temp.setNext(null); // ensure that temp no longer points to anything
 				return temp;
 			}
 			while(temp.getNext() != null){ // Loop through the list, checking the next value
 				if (temp.getNext().getIdeaNumber() == ideanum){
+					n--; // Since removing, decrease n
 					Idea next = temp.getNext(); // Get the next idea to return
 					temp.setNext(next.getNext()); // Set temp.getNext() to the idea after next
 					next.setNext(null); // ensure that next no longer points to anything

@@ -53,7 +53,7 @@
 					swap = 2*i+2; // Swap with the right child instead of the left
 				}
 
-				// If the Idea being brought down is already better than the smallest child
+				// If the Idea being brought down is already better than the best child
 				if (h[i].getIdeaRating() > h[swap].getIdeaRating()){
 					break; // Stop the loop
 				}
