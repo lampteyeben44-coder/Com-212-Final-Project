@@ -40,7 +40,7 @@ public class StudentBST {
             return newNode;
         }
 
-        if (newNode.getSSN() < current.getSSN()) {
+        if (newNode.getStudentNumber() < current.getStudentNumber()) {
             current.setLeft(insert2(current.getLeft(), newNode));
         }
         else {
@@ -51,14 +51,14 @@ public class StudentBST {
     }
 
     // Searches for a student using their student number
-    public Student search(int ssn) {
+    public Student search(int studentNumber) {
         Student current = root;
 
         while (current != null) {
-            if (ssn == current.getSSN()) {
+            if (studentNumber == current.getStudentNumber()) {
                 return current;
             }
-            else if (ssn < current.getSSN()) {
+            else if (studentNumber < current.getStudentNumber()) {
                 current = current.getLeft();
             }
             else {
@@ -68,15 +68,16 @@ public class StudentBST {
         return null;
     }
 
-    // Returns a student's email login
-    public String searchEmail(int ssn) {
-        Student s = search(ssn);
+    /*// Returns a student's email login
+    public String searchEmail(int studentNumber) {
+        Student s = search(studentNumber);
 
         if (s != null) {
             return s.getEmailLogin();
         }
         return null;
     }
+    */
 
     // Deletes a student using their student number
     public Student delete(int studNum) {
