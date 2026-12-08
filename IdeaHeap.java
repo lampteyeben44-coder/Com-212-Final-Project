@@ -1,4 +1,5 @@
 // Stores up to 511 ideas in order of quality, with the highest stored to the front/top
+import java.io.*;
 
  public class IdeaHeap implements Serializable{
 	private static final long serialVersionUID = 3L;
