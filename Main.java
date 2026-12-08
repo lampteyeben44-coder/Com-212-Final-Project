@@ -132,7 +132,8 @@ public class Main{
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
         System.out.println("Enter idea description(minimum 20 characters): ");
-        String description = in.next();
+        in.nextLine();
+        String description = in.nextLine();
         System.out.println("Enter idea rating: ");
         int ideaRating = in.nextInt();
         Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);
