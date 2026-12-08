@@ -55,9 +55,17 @@ public class IdeaQueue implements Serializable{
 	//avegraeRating method
 	public double getAverageScore(){
 		double total = 0;
+		
 		for (int i = 0; i < n; i++){
 			total = total + ideaArray[i].getIdeaRating();
 		}
-		return total / n;
+		if (n == 0){
+			return 0;
+		}
+		else{
+			return total / n;
+
+		}
 	}
 }
+
