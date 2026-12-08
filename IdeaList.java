@@ -1,5 +1,5 @@
 // Stores all ideas as a linked list.
-
+import java.io.*;
 
 
 // the method to get the number of the idea is called:
@@ -7,8 +7,9 @@
 // The method to find the next iddea being pointed to is called:
 // getNext
 
-public class IdeaList{
+public class IdeaList implements Serializable{
 	// Create a pointer to the first value in the list, and a counter
+	private static final long serialVersionUID = 3L;
 	private Idea head;
 	private int n;
 	

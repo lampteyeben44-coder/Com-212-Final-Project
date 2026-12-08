@@ -1,7 +1,10 @@
 /*Final Project
 * Ayaan, Eb, Sophia
 */
-public class MainHelper{
+import java.io.*;
+
+public class MainHelper implements Serializable{
+    private static final long serialVersionUID = 3L;
     private IdeaList ideaList;
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;

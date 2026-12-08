@@ -12,7 +12,7 @@ public class Main{
 
         System.out.println("Welcome to the Student and Idea Management System!");
 
-        System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Delete an idea from the idea repository\n9. Save and quit the program");
+        System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Serch for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
         System.out.println("Please enter your choice(1-9), then press enter: ");
         int choice = in.nextInt();
         System.out.println("You selected option " + choice);
