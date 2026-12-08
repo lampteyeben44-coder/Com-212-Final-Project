@@ -16,6 +16,10 @@ public class MainHelper implements Serializable{
     //constructor to instantiate the main classes
     public MainHelper(){
         this.ideaNumber = nextIdeaNumber++;
+        ideaList = new IdeaList();
+        ideaHeap = new IdeaHeap();
+        studentTree = new StudentBST();
+        studentArray = new StudentArray();
     }
 
     //IdeaNumber method

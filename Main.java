@@ -24,7 +24,7 @@ public class Main{
         boolean running = true;
         while(running){
             System.out.println("\t\t\tMAIN MENU");
-            System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Serch for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
+            System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Search for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
 
             System.out.println("\nPlease enter your choice(1-9), then press enter: ");
             int choice = in.nextInt();
