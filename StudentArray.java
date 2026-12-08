@@ -11,7 +11,7 @@ public class StudentArray {
 
     // Inserts a student using their SSN as the index
     public boolean insert(Student s) {
-        int index = s.getSSN();
+        int index = s.getStudentNumber();
 
         if (index >= 0 && index < 10000) {
             if (a[index] == null) {
@@ -24,19 +24,19 @@ public class StudentArray {
     }
 
     // Searches for a student using their SSN
-    public Student search(int ssn) {
-        if (ssn >= 0 && ssn < 10000) {
-            return a[ssn];
+    public Student search(int id) {
+        if (id >= 0 && id < 10000) {
+            return a[id];
         }
         return null;
     }
 
     // Deletes a student using their SSN
-    public Student delete(int ssn) {
-        if (ssn >= 0 && ssn < 10000) {
-            if (a[ssn] != null) {
-                Student temp = a[ssn];
-                a[ssn] = null;
+    public Student delete(int id) {
+        if (id >= 0 && id < 10000) {
+            if (a[id] != null) {
+                Student temp = a[id];
+                a[id] = null;
                 n--;
                 return temp;
             }
