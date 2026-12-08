@@ -79,6 +79,10 @@ public class MainHelper implements Serializable{
         return ideaList.searchReturn(ideaNumber);
     }
 
+    public void removeIdea(int ideaNumber){
+        ideaList.searchRemove(ideaNumber);
+    }
+
     //view best idea from IdeaHeap
     public void viwBestIdea(){
         Idea best = ideaHeap.findBest();
@@ -89,6 +93,38 @@ public class MainHelper implements Serializable{
     public void sellBestIdea(){
         ideaHeap.deleteBest();
         System.out.println("Best idea sold successfully!");
+    }
+
+    //NEED a savedatata and loaddata method to save and load the data from the files
+    public void saveData(String fileName) throws IOException{
+        try{
+            FileOutputStream fileOut = new FileOutputStream(fileName);
+            ObjectOutputStream out = new ObjectOutputStream(fileOut);
+            out.writeObject(this);
+            out.close();
+            fileOut.close();
+        } catch (IOException e) {
+            System.out.println("There was an error when saving the data to " + fileName);
+        }
+
+    }
+
+    public static MainHelper loadData(String fileName) throws IOException, ClassNotFoundException{
+        try{
+            FileInputStream fileIn = new FileInputStream(fileName);
+            ObjectInputStream in = new ObjectInputStream(fileIn);
+            MainHelper mainHelper = (MainHelper) in.readObject();
+            in.close();
+            fileIn.close();
+            System.out.println("Data loaded from " + fileName);
+            return mainHelper;
+        } catch (IOException e) {
+            System.out.println("There was an error when loading the data from " + fileName);
+            return null;
+        } catch (ClassNotFoundException e) {
+            System.out.println("Class not found when loading the data from " + fileName);
+            return null;
+        }
     }
 
 }

@@ -1,23 +1,175 @@
 /*Final Project
 * Ayaan, Eb, Sophia
 */
-import java.util.Scanner;
+import java.io.*;
+import java.util.*;
 public class Main{
     public static void main(String[] args) {
         Scanner in = new Scanner(System.in);
-
-        //StudentBST studentTree = new StudentBST();
-        //IdeaHeap ideaHeap = new IdeaHeap();
-        //IdeaList ideaList = new IdeaList();
-
+        MainHelper mainHelper = new MainHelper();
         System.out.println("Welcome to the Student and Idea Management System!");
-
-        System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Serch for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
-        System.out.println("Please enter your choice(1-9), then press enter: ");
-        int choice = in.nextInt();
-        System.out.println("You selected option " + choice);
         
+        // Load data from file if it exists
+        if(new File("data.ser").exists() && new File("data.ser").length() > 0){
+            System.out.println("Loading data from file...");
+            try{
+            mainHelper.loadData("data.ser");
+        } catch (IOException | ClassNotFoundException e) {
+            System.out.println("Error loading data: " + e.getMessage());
+        }
+        } else {
+            System.out.println("No existing data found. Starting with empty records.");
+        }
+
+        boolean running = true;
+        while(running){
+            System.out.println("\t\t\tMAIN MENU");
+            System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Serch for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
+
+            System.out.println("\nPlease enter your choice(1-9), then press enter: ");
+            int choice = in.nextInt();
+
+            switch(choice){
+                
+                case 1:
+                    handleAddStudent(in, mainHelper);
+                    break;
+                case 2:
+                    handleLookUpStudentBySSN(in, mainHelper);
+                    break;
+                case 3:
+                    handleLookUpStudentEmail(in, mainHelper);
+                    break;
+                case 4:
+                    handlePrintAllStudentsRecords(mainHelper);
+                    break;
+                case 5:
+                    handleSubmitNewIdea(in, mainHelper);
+                    break;
+                case 6:
+                    handleViewBestIdea(mainHelper);
+                    break;
+                case 7:
+                    handleSellBestIdea(mainHelper);
+                    break;
+                case 8:
+                    handleSearchIdea(in, mainHelper);
+                    break;
+                case 9:
+                    handleDeleteIdeaFromRepository(in, mainHelper);
+                    break;
+                case 10:
+                    System.out.println("Saving and quitting the program...");
+                    try{
+                        mainHelper.saveData("data.ser");
+                        System.out.println("Data has been saved successfully!");
+                    } catch (IOException e) {
+                        System.out.println("Error saving data: " + e.getMessage());
+                    }
+                    running = false;
+                    break;
+                default:
+                    System.out.println("Invalid choice. Please try again.");
+            }
+         
+
+        }
+        
+
+    }
+
+    //methods to handle the methods in MainHelper.java
+    //handleAddStudent,
+    public static void handleAddStudent(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter student last name: ");
+        String lastName = in.next();
+        System.out.println("Enter student email login: ");
+        String emailLogin = in.next();
+        System.out.println("Enter student SSN: ");
+        int ssn = in.nextInt();
+        System.out.println("Enter student number: ");
+        int studentNumber = in.nextInt();
+        Student student = new Student(lastName, emailLogin, ssn, studentNumber);
+        mainHelper.addStudent(student);
+        
+    } 
+
+    //handleLookUpStudentBySSN, 
+    public static void handleLookUpStudentBySSN(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter student SSN: ");
+        int ssn = in.nextInt();
+        Student student = mainHelper.LookUpStudentBySSN(ssn);
+        if(student != null){
+            System.out.println("\t\tStudent\nLast name:" + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+        }
+    }
+
+    //handleLookUpStudentEmail,
+    public static void handleLookUpStudentEmail(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter student number: ");
+        int studentNumber = in.nextInt();
+        String emailLogin = mainHelper.LookUpStudentEmail(studentNumber);
+        if(emailLogin != null){
+            System.out.println("Student email login name: " + emailLogin);
+        }
+    } 
+
+    //handlePrintAllStudentsRecords
+    public static void handlePrintAllStudentsRecords(MainHelper mainHelper) {
+        mainHelper.printAllStudentsRecords();
+    }
+
+    //handleDeleteStudent
+    public static void handleDeleteStudent(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter student number: ");
+        int studentNumber = in.nextInt();
+        mainHelper.deleteStudent(studentNumber);
+        System.out.println("Student with student number " + studentNumber + " has been deleted.");
+    }
+
+    //handleSubmitNewIdea
+    public static void handleSubmitNewIdea(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter submitter SSN: ");
+        int ssn = in.nextInt();
+        System.out.println("Enter idea description(minimum 20 characters): ");
+        String description = in.next();
+        System.out.println("Enter idea rating: ");
+        int ideaRating = in.nextInt();
+        Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);
+        mainHelper.submitNewIdea(idea);
+    }
+
+    //handleViewBestIdea
+    public static void handleViewBestIdea(MainHelper mainHelper) {
+        mainHelper.viwBestIdea();
+    }
+
+    //handleSellBestIdea
+    public static void handleSellBestIdea(MainHelper mainHelper){
+        mainHelper.sellBestIdea();
+        
+    }
+
+    //handleSearchIdea
+    public static void handleSearchIdea(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter idea number: ");
+        int ideaNumber = in.nextInt();
+        Idea idea = mainHelper.searchIdea(ideaNumber);
+        if(idea != null){
+            System.out.println("\t\tIdea\nIdea number: " + idea.getIdeaNumber() + "\nSubmitter SSN: " + idea.getSSN() + "\nDescription: " + idea.getDescription() + "\nRating: " + idea.getIdeaRating());
+        }
+    }
+
+    //handleDeleteIdeaFromRepository 
+    public static void handleDeleteIdeaFromRepository(Scanner in, MainHelper mainHelper) {
+        System.out.println("Enter idea number: ");
+        int ideaNumber = in.nextInt();
+        mainHelper.removeIdea(ideaNumber);
+        System.out.println("Idea with idea number " + ideaNumber + " has been deleted from the repository.");
+    }    
+
+
 
  
 }
-}
+

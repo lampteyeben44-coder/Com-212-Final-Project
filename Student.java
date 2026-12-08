@@ -1,6 +1,7 @@
 /*Final Project
  * Ayaan, Eb, Sophia
  */
+import java.io.*;
 public class Student implements Serializable{
 	private static final long serialVersionUID = 3L;
 	private String lastName;
