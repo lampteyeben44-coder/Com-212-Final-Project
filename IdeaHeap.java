@@ -1,6 +1,7 @@
 // Stores up to 511 ideas in order of quality, with the highest stored to the front/top
 
- public class IdeaHeap {
+ public class IdeaHeap implements Serializable{
+	private static final long serialVersionUID = 3L;
 	// This implementation consists of an array of nodes, and an integer
 	private Idea[] h; // Stores the nodes
 	private int n; // Tracks how many nodes are being stored
