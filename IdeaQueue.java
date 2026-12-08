@@ -2,7 +2,8 @@
  * Ayaan, Eb, Sophia
  */
 
-public class IdeaQueue {
+public class IdeaQueue implements Serializable{
+	private static final long serialVersionUID = 3L;
 	private Idea[] ideaArray = new Idea[10];
 	private int tail; //keeps track of the most recent idea added
 	private int n; // keep track of number of elements in the array

@@ -1,7 +1,8 @@
 /*Final Project
  * Ayaan, Eb, Sophia
  */
-public class Student {
+public class Student implements Serializable{
+	private static final long serialVersionUID = 3L;
 	private String lastName;
 	private String emailLogin;
 	private int SSN;
