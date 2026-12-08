@@ -18,6 +18,7 @@ public class Student implements Serializable{
 		emailLogin = email;
 		SSN = ssn;
 		studentNumber = studNum;
+		lastTenIdeas = new IdeaQueue();
 	}
 	
 	//mutator and accessor methods
