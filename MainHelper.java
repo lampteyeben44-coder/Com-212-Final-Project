@@ -5,7 +5,7 @@ public class MainHelper{
     private IdeaList ideaList;
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
-    private static int nextIdeaNumber = 0;
+    private  int nextIdeaNumber = 0;
 	private int ideaNumber;
 
 
@@ -60,8 +60,8 @@ public class MainHelper{
     }
 
     //view student last ten ideas
-    public void viewStudentLastTenIdeas(int ssn){
-        Student student = studentTree.search(ssn);
+    public void viewStudentLastTenIdeas(int studentNumber){
+        Student student = studentTree.search(studentNumber);
         if (student != null) {
             student.getIdeas();
         }
