@@ -75,6 +75,10 @@ public class MainHelper implements Serializable{
         ideaHeap.insert(idea);
     }
 
+    public Idea searchIdea(int ideaNumber){
+        return ideaList.searchReturn(ideaNumber);
+    }
+
     //view best idea from IdeaHeap
     public void viwBestIdea(){
         Idea best = ideaHeap.findBest();
