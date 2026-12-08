@@ -77,6 +77,9 @@ public class MainHelper implements Serializable{
     public void submitNewIdea(Idea idea){
         ideaList.insert(idea);
         ideaHeap.insert(idea);
+        
+        // Also add to the relevant student
+        
     }
 
     public Idea searchIdea(int ideaNumber){
@@ -90,7 +93,12 @@ public class MainHelper implements Serializable{
     //view best idea from IdeaHeap
     public void viwBestIdea(){
         Idea best = ideaHeap.findBest();
-        System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
+        if (best != null){
+            System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
+        }
+        else {
+            System.out.println("No ideas stored");
+        }
     }
 
     //sell best idea from IdeaHeap
