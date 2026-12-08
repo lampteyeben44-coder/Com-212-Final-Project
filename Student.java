@@ -76,6 +76,10 @@ public class Student implements Serializable{
 	public double getAverageScore(){
 		return lastTenIdeas.getAverageScore();
 		}
+
+	public void addIdea(Idea idea){
+		lastTenIdeas.enqueue(idea);
+	}
 }
 		
 

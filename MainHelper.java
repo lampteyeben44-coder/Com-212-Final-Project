@@ -30,6 +30,7 @@ public class MainHelper implements Serializable{
     //add new student to bst
     public void addStudent(Student student){
         studentTree.insert(student);
+        studentArray.insert(student);
     }
 
     // look up student by ssn
@@ -77,7 +78,7 @@ public class MainHelper implements Serializable{
     public void submitNewIdea(Idea idea){
         ideaList.insert(idea);
         ideaHeap.insert(idea);
-        
+        studentArray.search(idea.getSSN()).addIdea(idea);
         // Also add to the relevant student
         
     }
