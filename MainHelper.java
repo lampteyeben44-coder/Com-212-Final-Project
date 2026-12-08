@@ -5,6 +5,7 @@ public class MainHelper{
     private IdeaList ideaList;
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
+    private StudentArray studentArray;
     private  int nextIdeaNumber = 0;
 	private int ideaNumber;
 
@@ -24,22 +25,20 @@ public class MainHelper{
         studentTree.insert(student);
     }
 
-
-
     // look up student by ssn
     public Student LookUpStudentBySSN(int ssn){
-        if(studentTree.search(ssn) == null){
+        if(studentArray.search(ssn) == null){
             System.out.println("Student not found");
             return null;
         }
         else{
-        return studentTree.search(ssn);
+        return studentArray.search(ssn);
         }
     }
  
     //look up student email by student number
     public String LookUpStudentEmail(int studentNumber){
-        Student student = studentTree.search(studentNumber);//NEED TO ADD A SEARCH METHOD THAT SEARCHES BY STUDENT NUMBER INSTEAD OF SSN
+        Student student = studentTree.search(studentNumber);
         if(student != null){
             return student.getEmailLogin();
         }
