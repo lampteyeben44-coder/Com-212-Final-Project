@@ -104,8 +104,14 @@ public class MainHelper implements Serializable{
 
     //sell best idea from IdeaHeap
     public void sellBestIdea(){
-        ideaHeap.deleteBest();
-        System.out.println("Best idea sold successfully!");
+        boolean isEmpty = ideaHeap.deleteBest();
+        
+        if (isEmpty){
+            System.out.println("No ideas to sell");
+        }
+        else {
+            System.out.println("Best idea sold successfully!");
+        }
     }
 
     //NEED a savedatata and loaddata method to save and load the data from the files
