@@ -20,7 +20,6 @@ public class Main{
         } else {
             System.out.println("No existing data found. Starting with empty records.");
         }
-
         boolean running = true;
         while(running){
             System.out.println("\t\t\tMAIN MENU");
@@ -71,11 +70,7 @@ public class Main{
                 default:
                     System.out.println("Invalid choice. Please try again.");
             }
-         
-
         }
-        
-
     }
 
     //methods to handle the methods in MainHelper.java
@@ -90,8 +85,7 @@ public class Main{
         System.out.println("Enter student number: ");
         int studentNumber = in.nextInt();
         Student student = new Student(lastName, emailLogin, ssn, studentNumber);
-        mainHelper.addStudent(student);
-        
+        mainHelper.addStudent(student);   
     } 
 
     //handleLookUpStudentBySSN, 
@@ -100,7 +94,30 @@ public class Main{
         int ssn = in.nextInt();
         Student student = mainHelper.LookUpStudentBySSN(ssn);
         if(student != null){
-            System.out.println("\t\tStudent\nLast name:" + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+            boolean going = true;
+            while(going){
+                System.out.println("\t\tStudent\nLast name:" + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+                System.out.println("\n1. Edit student last name\n2. Edit student email login\n3.Return to main menu");
+                System.out.println("\nPlease enter your choice(1-3), then press enter: ");
+                int choice = in.nextInt();
+                switch(choice){
+                    case 1:
+                        System.out.println("Enter new last name: ");
+                        String newLastName = in.next();
+                        mainHelper.modifyStudentLastName(student, newLastName);
+                        break;
+                    case 2:
+                        System.out.println("Enter new email login: ");
+                        String newEmailLogin = in.next();
+                        mainHelper.modifyStudentEmailLogin(student, newEmailLogin);
+                        break;
+                    case 3:
+                        going = false;
+                        break;
+                    default:
+                        System.out.println("Invalid choice. Please try again.");
+            }
+            }
         }
     }
 
@@ -147,7 +164,6 @@ public class Main{
     //handleSellBestIdea
     public static void handleSellBestIdea(MainHelper mainHelper){
         mainHelper.sellBestIdea();
-        
     }
 
     //handleSearchIdea
@@ -167,9 +183,5 @@ public class Main{
         mainHelper.removeIdea(ideaNumber);
         System.out.println("Idea with idea number " + ideaNumber + " has been deleted from the repository.");
     }    
-
-
-
- 
 }
 

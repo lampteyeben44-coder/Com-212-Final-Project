@@ -30,6 +30,7 @@ public class MainHelper implements Serializable{
     //add new student to bst
     public void addStudent(Student student){
         studentTree.insert(student);
+        studentArray.insert(student);
     }
 
     // look up student by ssn
@@ -42,7 +43,18 @@ public class MainHelper implements Serializable{
         return studentArray.search(ssn);
         }
     }
- 
+
+    //modify student last name 
+    public void modifyStudentLastName( Student student, String newLastName){
+        student.setLastName(newLastName);
+       
+    }
+
+    //modify student email login
+    public void modifyStudentEmailLogin( Student student, String newEmailLogin){
+        student.setEmailLogin(newEmailLogin);
+    }
+
     //look up student email by student number
     public String LookUpStudentEmail(int studentNumber){
         Student student = studentTree.search(studentNumber);
