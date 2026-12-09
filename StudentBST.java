@@ -1,5 +1,7 @@
+import java.io.*;
 
-public class StudentBST {
+public class StudentBST implements Serializable{
+    private static final long serialVersionUID = 3L;
     private Student root;
     private int n;
 
