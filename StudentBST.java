@@ -134,7 +134,7 @@ public class StudentBST implements Serializable{
 
     // Prints students in ascending student-number order
     public void traverse() {
-        System.out.printf("Student Number", "Last Name", "SSN", "Average Score");
+        System.out.printf("Student Number \t\t  |\tLast Name\t\t|\tSSN\t|\tAverage Score\n");
         traverse2(root);
     }
 
@@ -145,7 +145,7 @@ public class StudentBST implements Serializable{
 
             Student s = current;
 
-            System.out.print(s.getStudentNumber() + "\t" + s.getLastName() + "\t" + s.getSSN() + "\t" + s.getAverageScore());
+            System.out.println("\n" + s.getStudentNumber() + "\t\t\t  |\t" + s.getLastName() + "\t\t\t|\t" + s.getSSN() + "\t|\t" + s.getAverageScore());
 
             traverse2(current.getRight());
         }
