@@ -115,6 +115,7 @@ public class MainHelper implements Serializable{
     }
 
     //NEED a savedatata and loaddata method to save and load the data from the files
+    /*
     public void saveData(String fileName) throws IOException{
         try{
             FileOutputStream fileOut = new FileOutputStream(fileName);
@@ -144,6 +145,6 @@ public class MainHelper implements Serializable{
             System.out.println("Class not found when loading the data from " + fileName);
             return null;
         }
-    }
+    } */
 
 }
