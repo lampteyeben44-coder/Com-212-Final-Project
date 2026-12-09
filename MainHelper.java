@@ -36,7 +36,7 @@ public class MainHelper implements Serializable{
     // look up student by ssn
     public Student LookUpStudentBySSN(int ssn){
         if(studentArray.search(ssn) == null){
-            System.out.println("Student not found");
+            System.out.println("Student not found!");
             return null;
         }
         else{
@@ -62,7 +62,7 @@ public class MainHelper implements Serializable{
             return student.getEmailLogin();
         }
         else{
-            System.out.println("Student not found");
+            System.out.println("Student not found!");
             return null;
         }
     }
@@ -109,7 +109,7 @@ public class MainHelper implements Serializable{
             System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
         }
         else {
-            System.out.println("No ideas stored");
+            System.out.println("No ideas stored!");
         }
     }
 
@@ -118,7 +118,7 @@ public class MainHelper implements Serializable{
         boolean isEmpty = ideaHeap.deleteBest();
         
         if (isEmpty){
-            System.out.println("No ideas to sell");
+            System.out.println("No ideas to sell!");
         }
         else {
             System.out.println("Best idea sold successfully!");
