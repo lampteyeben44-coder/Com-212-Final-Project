@@ -13,7 +13,13 @@ public class Main{
         if(new File("data.ser").exists() && new File("data.ser").length() > 0){
             System.out.println("Loading data from file...");
             try{
-            mainHelper.loadData("data.ser");
+                FileInputStream fileIn = new FileInputStream("data.ser");
+                ObjectInputStream inStream = new ObjectInputStream(fileIn);
+                mainHelper = (MainHelper) inStream.readObject();
+                inStream.close();
+                fileIn.close();
+                System.out.println("Object has been deserialized");
+                //mainHelper.loadData("data.ser");
         } catch (IOException | ClassNotFoundException e) {
             System.out.println("Error loading data: " + e.getMessage());
         }
@@ -60,8 +66,14 @@ public class Main{
                 case 10:
                     System.out.println("Saving and quitting the program...");
                     try{
-                        mainHelper.saveData("data.ser");
-                        System.out.println("Data has been saved successfully!");
+                        FileOutputStream fileOut = new FileOutputStream("data.ser");
+                        ObjectOutputStream outStream = new ObjectOutputStream(fileOut);
+                        outStream.writeObject(mainHelper);
+                        outStream.close();
+                        fileOut.close();
+                        System.out.println("Object has been serialized");
+                        //mainHelper.saveData("data.ser");
+                        //System.out.println("Data has been saved successfully!");
                     } catch (IOException e) {
                         System.out.println("Error saving data: " + e.getMessage());
                     }
@@ -149,7 +161,8 @@ public class Main{
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
         System.out.println("Enter idea description(minimum 20 characters): ");
-        String description = in.next();
+        in.nextLine();
+        String description = in.nextLine();
         System.out.println("Enter idea rating: ");
         int ideaRating = in.nextInt();
         Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);

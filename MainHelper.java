@@ -89,6 +89,9 @@ public class MainHelper implements Serializable{
     public void submitNewIdea(Idea idea){
         ideaList.insert(idea);
         ideaHeap.insert(idea);
+        studentArray.search(idea.getSSN()).addIdea(idea);
+        
+        ideaNumber ++;
     }
 
     public Idea searchIdea(int ideaNumber){
@@ -102,16 +105,28 @@ public class MainHelper implements Serializable{
     //view best idea from IdeaHeap
     public void viwBestIdea(){
         Idea best = ideaHeap.findBest();
-        System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
+        if (best != null){
+            System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
+        }
+        else {
+            System.out.println("No ideas stored");
+        }
     }
 
     //sell best idea from IdeaHeap
     public void sellBestIdea(){
-        ideaHeap.deleteBest();
-        System.out.println("Best idea sold successfully!");
+        boolean isEmpty = ideaHeap.deleteBest();
+        
+        if (isEmpty){
+            System.out.println("No ideas to sell");
+        }
+        else {
+            System.out.println("Best idea sold successfully!");
+        }
     }
 
     //NEED a savedatata and loaddata method to save and load the data from the files
+    /*
     public void saveData(String fileName) throws IOException{
         try{
             FileOutputStream fileOut = new FileOutputStream(fileName);
@@ -141,6 +156,6 @@ public class MainHelper implements Serializable{
             System.out.println("Class not found when loading the data from " + fileName);
             return null;
         }
-    }
+    } */
 
 }

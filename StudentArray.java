@@ -1,5 +1,7 @@
+import java.io.*;
 
-public class StudentArray {
+public class StudentArray implements Serializable{
+    private static final long serialVersionUID = 3L;
     private Student[] a;
     private int n;
 
