@@ -114,7 +114,7 @@ public class Main{
             boolean going = true;
             while(going){
                 System.out.println("\t\tStudent\nLast name:" + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
-                System.out.println("\n1. Edit student last name\n2. Edit student email login\n3.Return to main menu");
+                System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Return to main menu");
                 System.out.println("\nPlease enter your choice(1-3), then press enter: ");
                 try {
                     int choice = in.nextInt();
@@ -130,6 +130,9 @@ public class Main{
                             mainHelper.modifyStudentEmailLogin(student, newEmailLogin);
                             break;
                         case 3:
+                            mainHelper.viewStudentLastTenIdeas(student.getStudentNumber());
+                            break;
+                        case 4:
                             going = false;
                             break;
                         default:
