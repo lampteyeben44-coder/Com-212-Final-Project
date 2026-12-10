@@ -28,15 +28,12 @@ public class Main{
         }
         boolean running = true;
         while(running){
-            System.out.println("\t\t\tMAIN MENU");
+            System.out.println("\n\t\t\tMAIN MENU");
             System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Search for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
-
             System.out.println("\nPlease enter your choice(1-10), then press enter: ");
             try{
                 int choice = in.nextInt();
-
                 switch(choice){
-                    
                     case 1:
                         handleAddStudent(in, mainHelper);
                         break;
@@ -113,7 +110,7 @@ public class Main{
         if(student != null){
             boolean going = true;
             while(going){
-                System.out.println("\t\tStudent\nLast name:" + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+                System.out.println("\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
                 System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Return to main menu");
                 System.out.println("\nPlease enter your choice(1-3), then press enter: ");
                 try {
@@ -158,6 +155,7 @@ public class Main{
 
     //handlePrintAllStudentsRecords
     public static void handlePrintAllStudentsRecords(MainHelper mainHelper) {
+        System.out.println("\t\tAll Students Records");
         mainHelper.printAllStudentsRecords();
     }
 
@@ -184,7 +182,7 @@ public class Main{
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
-        mainHelper.viwBestIdea();
+        mainHelper.viewBestIdea();
     }
 
     //handleSellBestIdea

@@ -1,7 +1,6 @@
 // Stores all ideas as a linked list.
 import java.io.*;
 
-
 // the method to get the number of the idea is called:
 // getIdeaNumber
 // The method to find the next iddea being pointed to is called:
@@ -13,26 +12,26 @@ public class IdeaList implements Serializable{
 	private Idea head;
 	private int n;
 	
-	
+
 	public IdeaList(){
 		// Initialize both to create an empty list, one with no first idea and no elements
 		head = null;
 		n = 0;
 	}
-
 	
+
 	public int length(){
 		// Return the number of elements in the list, n
 		return n;
 	}
 
-	
+
 	public boolean isEmptyList(){
 		// Return whether the list is empty, by checking if there exists a idea at head
 		return head == null;
 	}
 
-	
+
 	public Idea searchReturn(int ideanum){
 		// Return a pointer to the idea with the corresponding ideanum
 		Idea temp = head;
@@ -44,9 +43,8 @@ public class IdeaList implements Serializable{
 		}
 		return null; // If not found or if head was null, return null
 	}
+	
 
-	
-	
 	public Idea searchRemove(int ideanum){
 		// Since we need to "hold on" to the parent idea, loop through by checking
 		//   temp.getNext() rather than temp itself.
@@ -73,7 +71,6 @@ public class IdeaList implements Serializable{
 		return null; // If head is null or while is exited, return null
 	}
 	
-	
 	public void insert(Idea x){
 		// Insert a idea at the front of the list by doing the following.
 		
@@ -82,7 +79,6 @@ public class IdeaList implements Serializable{
 		n++; // Increment the number of elements in the list
 		
 	}
-	
 	
 	public void printList(){
 		System.out.println(n); // Print the size of the list first

@@ -9,13 +9,12 @@ public class MainHelper implements Serializable{
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
     private StudentArray studentArray;
-    private  int nextIdeaNumber = 0;
+    private  int nextIdeaNumber = 1;
 	private int ideaNumber;
 
 
     //constructor to instantiate the main classes
     public MainHelper(){
-        this.ideaNumber = nextIdeaNumber++;
         ideaList = new IdeaList();
         ideaHeap = new IdeaHeap();
         studentTree = new StudentBST();
@@ -24,6 +23,7 @@ public class MainHelper implements Serializable{
 
     //IdeaNumber method
     public int getIdeaNumber() {
+        this.ideaNumber = nextIdeaNumber++;
 		return ideaNumber;
 	}
 
@@ -47,7 +47,6 @@ public class MainHelper implements Serializable{
     //modify student last name 
     public void modifyStudentLastName( Student student, String newLastName){
         student.setLastName(newLastName);
-       
     }
 
     //modify student email login
@@ -90,8 +89,6 @@ public class MainHelper implements Serializable{
         ideaList.insert(idea);
         ideaHeap.insert(idea);
         studentArray.search(idea.getSSN()).addIdea(idea);
-        
-        ideaNumber ++;
     }
 
     public Idea searchIdea(int ideaNumber){
@@ -103,7 +100,7 @@ public class MainHelper implements Serializable{
     }
 
     //view best idea from IdeaHeap
-    public void viwBestIdea(){
+    public void viewBestIdea(){
         Idea best = ideaHeap.findBest();
         if (best != null){
             System.out.println("Idea #: "+ best.getIdeaNumber() + "\nRating: " + best.getIdeaRating() + "\nSubmitter SSN: " + best.getSSN() + "\nDescription: " + best.getDescription());
@@ -124,38 +121,4 @@ public class MainHelper implements Serializable{
             System.out.println("Best idea sold successfully!");
         }
     }
-
-    //NEED a savedatata and loaddata method to save and load the data from the files
-    /*
-    public void saveData(String fileName) throws IOException{
-        try{
-            FileOutputStream fileOut = new FileOutputStream(fileName);
-            ObjectOutputStream out = new ObjectOutputStream(fileOut);
-            out.writeObject(this);
-            out.close();
-            fileOut.close();
-        } catch (IOException e) {
-            System.out.println("There was an error when saving the data to " + fileName);
-        }
-
-    }
-
-    public static MainHelper loadData(String fileName) throws IOException, ClassNotFoundException{
-        try{
-            FileInputStream fileIn = new FileInputStream(fileName);
-            ObjectInputStream in = new ObjectInputStream(fileIn);
-            MainHelper mainHelper = (MainHelper) in.readObject();
-            in.close();
-            fileIn.close();
-            System.out.println("Data loaded from " + fileName);
-            return mainHelper;
-        } catch (IOException e) {
-            System.out.println("There was an error when loading the data from " + fileName);
-            return null;
-        } catch (ClassNotFoundException e) {
-            System.out.println("Class not found when loading the data from " + fileName);
-            return null;
-        }
-    } */
-
 }
