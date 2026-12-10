@@ -46,10 +46,10 @@ public class SSNBST implements Serializable{
         }
 
         if (newNode.getSSN() < current.getSSN()) {
-            current.setLeft(insert2(current.getLeft(), newNode));
+            current.setSSNLeft(insert2(current.getSSNLeft(), newNode));
         }
         else {
-            current.setRight(insert2(current.getRight(), newNode));
+            current.setSSNRight(insert2(current.getSSNRight(), newNode));
         }
 
         return current;
@@ -64,10 +64,10 @@ public class SSNBST implements Serializable{
                 return current;
             }
             else if (ssn < current.getSSN()) {
-                current = current.getLeft();
+                current = current.getSSNLeft();
             }
             else {
-                current = current.getRight();
+                current = current.getSSNRight();
             }
         }
         return null;
@@ -92,32 +92,32 @@ public class SSNBST implements Serializable{
         }
 
         if (ssn < current.getSSN()) {
-            current.setLeft(delete2(current.getLeft(), ssn));
+            current.setSSNLeft(delete2(current.getSSNLeft(), ssn));
         }
         else if (ssn > current.getStudentNumber()) {
-            current.setRight(delete2(current.getRight(), ssn));
+            current.setSSNRight(delete2(current.getSSNRight(), ssn));
         }
         else {
             // No left child
-            if (current.getLeft() == null) {
-                return current.getRight();
+            if (current.getSSNLeft() == null) {
+                return current.getSSNRight();
             }
 
             // No right child
-            if (current.getRight() == null) {
-                return current.getLeft();
+            if (current.getSSNRight() == null) {
+                return current.getSSNLeft();
             }
 
             // Two children
-            Student successor = current.getRight();
+            Student successor = current.getSSNRight();
 
-            while (successor.getLeft() != null) {
-                successor = successor.getLeft();
+            while (successor.getSSNLeft() != null) {
+                successor = successor.getSSNLeft();
             }
 
             current = successor;
 
-            current.setRight(delete2(current.getRight(),
+            current.setSSNRight(delete2(current.getSSNRight(),
                                      successor.getSSN()));
         }
         return current;
@@ -131,12 +131,12 @@ public class SSNBST implements Serializable{
     // Recursive in-order traversal
     private void traverse2(Student current) {
         if (current != null) {
-            traverse2(current.getLeft());
+            traverse2(current.getSSNLeft());
 
             Student s = current;
             System.out.println( + s.getStudentNumber() + "\t\t\t  |\t" + s.getLastName() + "\t\t\t|\t" + s.getSSN() + "\t|\t" + s.getAverageScore());
 
-            traverse2(current.getRight());
+            traverse2(current.getSSNRight());
         }
     }
 }

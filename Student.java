@@ -11,6 +11,8 @@ public class Student implements Serializable{
 	private int studentNumber;
 	private Student Right;
 	private Student Left;
+	private Student SSNRight;
+	private Student SSNLeft;
 	private IdeaQueue lastTenIdeas;
 	
 	//constructor
@@ -67,6 +69,20 @@ public class Student implements Serializable{
 	}
 	public void setLeft(Student next) {
 		this.Left = next;
+	}
+
+	public Student getSSNRight() {
+		return SSNRight;
+	}
+	public void setSSNRight(Student next) {
+		this.SSNRight = next;
+	}
+	
+	public Student getSSNLeft() {
+		return SSNLeft;
+	}
+	public void setSSNLeft(Student next) {
+		this.SSNLeft = next;
 	}
 
 	public void getIdeas(){
