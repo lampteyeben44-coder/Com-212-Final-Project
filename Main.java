@@ -170,9 +170,13 @@ public class Main{
     public static void handleSubmitNewIdea(Scanner in, MainHelper mainHelper) {
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
-        System.out.println("Enter idea description(minimum 20 characters): ");
+        System.out.println("Enter idea description(20-100 characters): ");
         in.nextLine();
         String description = in.nextLine();
+        while(description.length() < 20 || description.length() > 100){
+            System.out.println("Description must be between 20 and 100 characters. Please enter a valid description: ");
+            description = in.nextLine();
+        }
         System.out.println("Enter idea rating: ");
         int ideaRating = in.nextInt();
         Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);
