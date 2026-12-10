@@ -123,7 +123,7 @@ public class MainHelper implements Serializable{
             System.out.println("No ideas to sell!");
         }
         else {
-            System.out.println("Best idea sold successfully!");
+            System.out.println("BEST IDEA SOLD SUCCESSFULLY!");
         }
     }
 }

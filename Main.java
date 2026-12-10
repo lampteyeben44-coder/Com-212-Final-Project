@@ -92,6 +92,9 @@ public class Main{
     //methods to handle the methods in MainHelper.java
     //handleAddStudent,
     public static void handleAddStudent(Scanner in, MainHelper mainHelper) {
+        System.out.println("\n==================================================================");
+        System.out.println("\t\t\tADD NEW STUDENT");
+        System.out.println("==================================================================\n");
         System.out.println("Enter student last name: ");
         String lastName = in.next();
         System.out.println("Enter student email login: ");
@@ -106,6 +109,9 @@ public class Main{
 
     //handleLookUpStudentBySSN, 
     public static void handleLookUpStudentBySSN(Scanner in, MainHelper mainHelper) {
+        System.out.println("\n==================================================================");
+        System.out.println("\t\t\tLOOK UP STUDENT BY SSN");
+        System.out.println("==================================================================\n");
         System.out.println("Enter student SSN: ");
         int ssn = in.nextInt();
         Student student = mainHelper.LookUpStudentBySSN(ssn);
@@ -156,6 +162,9 @@ public class Main{
 
     //handleLookUpStudentEmail,
     public static void handleLookUpStudentEmail(Scanner in, MainHelper mainHelper) {
+        System.out.println("\n==================================================================");
+        System.out.println("\t  LOOK UP STUDENT EMAIL BY STUDENT NUMBER");
+        System.out.println("==================================================================\n");
         System.out.println("Enter student number: ");
         int studentNumber = in.nextInt();
         String emailLogin = mainHelper.LookUpStudentEmail(studentNumber);
@@ -175,6 +184,9 @@ public class Main{
 
     //handleSubmitNewIdea
     public static void handleSubmitNewIdea(Scanner in, MainHelper mainHelper) {
+        System.out.println("==================================================================");
+        System.out.println("\t\t\tSUBMIT NEW IDEA");
+        System.out.println("==================================================================\n");
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
         if(mainHelper.LookUpStudentBySSN(ssn) == null){
@@ -200,25 +212,31 @@ public class Main{
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
-        System.out.println("\n==================================================================");
-        System.out.println("\t\t\tBest Idea for Sale");
-        System.out.println("==================================================================");
+        System.out.println("\n\t\t\t==================");
+        System.out.println("\t\t\tBEST IDEA FOR SALE");
+        System.out.println("\t\t\t==================\n");
         mainHelper.viewBestIdea();
     }
 
     //handleSellBestIdea
     public static void handleSellBestIdea(MainHelper mainHelper){
+        System.out.println("==================================================================");
+        System.out.println("\t\t\tSELL BEST IDEA");
+        System.out.println("==================================================================");
         mainHelper.sellBestIdea();
     }
 
     //handleSearchIdea
     public static void handleSearchIdea(Scanner in, MainHelper mainHelper) {
+        System.out.println("\n\t\t==============================");
+        System.out.println("\t\tSEARCH FOR IDEA BY IDEA NUMBER");
+        System.out.println("\t\t==============================\n");
         System.out.println("Enter idea number: ");
         int ideaNumber = in.nextInt();
         Idea idea = mainHelper.searchIdea(ideaNumber);
         if(idea != null){
             System.out.println("\n==================================================================");
-            System.out.println("\t\t\tIdea");
+            System.out.println("\t\t\tIDEA");
             System.out.println("==================================================================");
             System.out.println("Idea number: " + idea.getIdeaNumber() + "\nSubmitter SSN: " + idea.getSSN() + "\nDescription: " + idea.getDescription() + "\nRating: " + idea.getIdeaRating());
         }
