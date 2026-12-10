@@ -10,10 +10,10 @@ public class Main{
         System.out.println("Welcome to the Student and Idea Management System!");
         
         // Load data from file if it exists
-        if(new File("data.ser").exists() && new File("data.ser").length() > 0){
+        if(new File("Data.ser").exists() && new File("Data.ser").length() > 0){
             System.out.println("Loading data from file...");
             try{
-                FileInputStream fileIn = new FileInputStream("data.ser");
+                FileInputStream fileIn = new FileInputStream("Data.ser");
                 ObjectInputStream inStream = new ObjectInputStream(fileIn);
                 mainHelper = (MainHelper) inStream.readObject();
                 inStream.close();
@@ -64,7 +64,7 @@ public class Main{
                     case 10:
                         System.out.println("Saving and quitting the program...");
                         try{
-                            FileOutputStream fileOut = new FileOutputStream("data.ser");
+                            FileOutputStream fileOut = new FileOutputStream("Data.ser");
                             ObjectOutputStream outStream = new ObjectOutputStream(fileOut);
                             outStream.writeObject(mainHelper);
                             outStream.close();
