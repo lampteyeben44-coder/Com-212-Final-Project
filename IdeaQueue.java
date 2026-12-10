@@ -6,7 +6,7 @@ import java.io.*;
 public class IdeaQueue implements Serializable{
 	private static final long serialVersionUID = 3L;
 	private Idea[] ideaArray = new Idea[10];
-	private int tail; //keeps track of the most recent idea added
+	private int tail; //keeps track of next available index in the array to add a new element
 	private int n; // keep track of number of elements in the array
 
 	// constructor
@@ -25,14 +25,14 @@ public class IdeaQueue implements Serializable{
 		if (isEmpty()) {
 			return null;
 		}
-		return ideaArray[(tail + 9) % 10];
+		return ideaArray[(tail + ideaArray.length - 1) % ideaArray.length]; // returns the most recent idea added
 	}
 
 	// enqueue() method adds an element to the end of the array and when the array is full, it wraps around to the beginning of the array and writes over the oldest element
 	public void enqueue(Idea x) {
 		ideaArray[tail] = x;
-		tail = (tail + 1) % 10;
-		if (n < 10) {  // to make sure that even if the array is alrdy full and they keep adding, n stays at 10.
+		tail = (tail + 1) % ideaArray.length; // wraps around to the beginning of the array when it reaches the end
+		if (n < ideaArray.length) {  // to make sure that even if the array is alrdy full and they keep adding
 			n = n + 1;
 		}
 	}
@@ -43,14 +43,12 @@ public class IdeaQueue implements Serializable{
 			System.out.println("The queue is empty.");
 		} else {
 			System.out.println("Ideas(Newest to Oldest):");
-			for (int i = n; i > 0; i--) { 
-				if (tail == 0){ //to make sure when tail is at 0, it wraps around to the end
-					tail = 10;
-					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
-				} else {
-					System.out.println("Idea Number: " + ideaArray[tail-1].getIdeaNumber() + ", Rating: " + ideaArray[tail-1].getIdeaRating() +" | " + ideaArray[tail-1].getDescription() );
-				}
-				tail = tail - 1;	
+			//use a counter variable instead of modifying tail itself
+			int temp = (tail + ideaArray.length -1) % ideaArray.length; 
+			for (int i = 0; i < n; i++) { 
+				Idea current = ideaArray[temp];
+				System.out.println("Idea Number: " + current.getIdeaNumber() + ", Rating: " + current.getIdeaRating() +" | " + current.getDescription() );
+				temp = (temp + ideaArray.length -1) % ideaArray.length;		
 			}
 		}
 	}
