@@ -28,7 +28,9 @@ public class Main{
         }
         boolean running = true;
         while(running){
-            System.out.println("\n\t\t\tMAIN MENU");
+            System.out.println("\n==================================================================");
+            System.out.println("\t\t\tMAIN MENU");
+            System.out.println("==================================================================");
             System.out.println("1. Add new student\n2. Look Up Student by SSN(View/Edit/Delete)\n3. Look Up Student Email by Student Number\n4. Print All Students Records(Sorted by Student Number)\n5. Submit a new idea\n6. See best idea for sale\n7. Sell best idea\n8. Search for idea by idea number\n9. Delete an idea from the idea repository\n10. Save and quit the program");
             System.out.println("\nPlease enter your choice(1-10), then press enter: ");
             try{
@@ -110,7 +112,10 @@ public class Main{
         if(student != null){
             boolean going = true;
             while(going){
-                System.out.println("\n\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+                System.out.println("\n==================================================================");
+                System.out.println("\t\t\tSTUDENT");
+                System.out.println("==================================================================");
+                System.out.println("Last name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
                 System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Delete student record\n5. Return to main menu");
                 System.out.println("\nPlease enter your choice(1-5), then press enter: ");
                 try {
@@ -161,7 +166,9 @@ public class Main{
 
     //handlePrintAllStudentsRecords
     public static void handlePrintAllStudentsRecords(MainHelper mainHelper) {
-        System.out.println("\t\t\t\tAll Students Records\n");
+        System.out.println("========================================================================================================");
+        System.out.println("\t\t\t\tALL STUDENTS RECORDS");
+        System.out.println("========================================================================================================");
         System.out.println("--------------------------------------------------------------------------------------------------------");
         mainHelper.printAllStudentsRecords();
     }
@@ -193,7 +200,9 @@ public class Main{
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
-        System.out.println("\t\tBest Idea for Sale");
+        System.out.println("\n==================================================================");
+        System.out.println("\t\t\tBest Idea for Sale");
+        System.out.println("==================================================================");
         mainHelper.viewBestIdea();
     }
 
@@ -208,7 +217,10 @@ public class Main{
         int ideaNumber = in.nextInt();
         Idea idea = mainHelper.searchIdea(ideaNumber);
         if(idea != null){
-            System.out.println("\t\tIdea\nIdea number: " + idea.getIdeaNumber() + "\nSubmitter SSN: " + idea.getSSN() + "\nDescription: " + idea.getDescription() + "\nRating: " + idea.getIdeaRating());
+            System.out.println("\n==================================================================");
+            System.out.println("\t\t\tIdea");
+            System.out.println("==================================================================");
+            System.out.println("Idea number: " + idea.getIdeaNumber() + "\nSubmitter SSN: " + idea.getSSN() + "\nDescription: " + idea.getDescription() + "\nRating: " + idea.getIdeaRating());
         }
     }
 

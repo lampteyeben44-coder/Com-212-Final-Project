@@ -5,7 +5,7 @@ import java.io.*;
 
 public class SSNBST implements Serializable{
     private static final long serialVersionUID = 3L;
-    private Student root;
+    private StudentNodeSSN root;
     private int n;
 
 
@@ -25,12 +25,12 @@ public class SSNBST implements Serializable{
     }
 
     // Inserts a student into the BST
-    public boolean insert(Student s) {
+    public boolean insert(StudentNodeSSN s) {
         int key = s.getSSN();
 
         if (key >= 0 && key < 10000) {
             if (search(key) == null) {
-                Student newNode = s;
+                StudentNodeSSN newNode = s;
                 root = insert2(root, newNode);
                 n++;
                 return true;
@@ -40,7 +40,7 @@ public class SSNBST implements Serializable{
     }
 
     // Recursive helper method for insertion
-    private Student insert2(Student current, Student newNode) {
+    private StudentNodeSSN insert2(StudentNodeSSN current, StudentNodeSSN newNode) {
         if (current == null) {
             return newNode;
         }
@@ -56,8 +56,8 @@ public class SSNBST implements Serializable{
     }
 
     // Searches for a student using their ssn
-    public Student search(int ssn) {
-        Student current = root;
+    public StudentNodeSSN search(int ssn) {
+        StudentNodeSSN current = root;
 
         while (current != null) {
             if (ssn == current.getSSN()) {
@@ -74,8 +74,8 @@ public class SSNBST implements Serializable{
     }
 
     // Deletes a student using their ssn
-    public Student delete(int ssn) {
-        Student s = search(ssn);
+    public StudentNodeSSN delete(int ssn) {
+        StudentNodeSSN s = search(ssn);
 
         if (s != null) {
             root = delete2(root, ssn);
@@ -86,7 +86,7 @@ public class SSNBST implements Serializable{
     }
 
     // Recursive helper method for deletion
-    private Student delete2(Student current, int ssn) {
+    private StudentNodeSSN delete2(StudentNodeSSN current, int ssn) {
         if (current == null) {
             return null;
         }
@@ -109,7 +109,7 @@ public class SSNBST implements Serializable{
             }
 
             // Two children
-            Student successor = current.getRight();
+            StudentNodeSSN successor = current.getRight();
 
             while (successor.getLeft() != null) {
                 successor = successor.getLeft();
@@ -129,11 +129,11 @@ public class SSNBST implements Serializable{
     }
 
     // Recursive in-order traversal
-    private void traverse2(Student current) {
+    private void traverse2(StudentNodeSSN current) {
         if (current != null) {
             traverse2(current.getLeft());
 
-            Student s = current;
+            StudentNodeSSN s = current;
             System.out.println( + s.getStudentNumber() + "\t\t\t  |\t" + s.getLastName() + "\t\t\t|\t" + s.getSSN() + "\t|\t" + s.getAverageScore());
 
             traverse2(current.getRight());
