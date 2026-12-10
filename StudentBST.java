@@ -70,16 +70,6 @@ public class StudentBST implements Serializable{
         return null;
     }
 
-    /*// Returns a student's email login
-    public String searchEmail(int studentNumber) {
-        Student s = search(studentNumber);
-
-        if (s != null) {
-            return s.getEmailLogin();
-        }
-        return null;
-    }
-    */
 
     // Deletes a student using their student number
     public Student delete(int studNum) {

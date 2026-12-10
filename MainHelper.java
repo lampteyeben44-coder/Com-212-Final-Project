@@ -8,7 +8,7 @@ public class MainHelper implements Serializable{
     private IdeaList ideaList;
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
-    private StudentArray studentArray;
+    private SSNBST studentSSNTree;
     private  int nextIdeaNumber = 1;
 	private int ideaNumber;
 
@@ -18,7 +18,7 @@ public class MainHelper implements Serializable{
         ideaList = new IdeaList();
         ideaHeap = new IdeaHeap();
         studentTree = new StudentBST();
-        studentArray = new StudentArray();
+        studentSSNTree = new SSNBST();
     }
 
     //IdeaNumber method
@@ -30,17 +30,17 @@ public class MainHelper implements Serializable{
     //add new student to bst
     public void addStudent(Student student){
         studentTree.insert(student);
-        studentArray.insert(student);
+        studentSSNTree.insert(student);
     }
 
     // look up student by ssn
     public Student LookUpStudentBySSN(int ssn){
-        if(studentArray.search(ssn) == null){
+        if(studentSSNTree.search(ssn) == null){
             System.out.println("Student not found!");
             return null;
         }
         else{
-        return studentArray.search(ssn);
+        return studentSSNTree.search(ssn);
         }
     }
 
@@ -55,8 +55,8 @@ public class MainHelper implements Serializable{
     }
 
     //delete student record by ssn
-    public void deleteStudentFromArray(int ssn){
-        studentArray.delete(ssn);
+    public void deleteStudentFromSSNTree(int ssn){
+        studentSSNTree.delete(ssn);
     }
 
     //look up student email by student number
@@ -93,7 +93,7 @@ public class MainHelper implements Serializable{
     public void submitNewIdea(Idea idea){
         ideaList.insert(idea);
         ideaHeap.insert(idea);
-        studentArray.search(idea.getSSN()).addIdea(idea);
+        studentSSNTree.search(idea.getSSN()).addIdea(idea);
     }
 
     public Idea searchIdea(int ideaNumber){

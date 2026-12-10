@@ -130,7 +130,7 @@ public class Main{
                             mainHelper.viewStudentLastTenIdeas(student.getStudentNumber());
                             break;
                         case 4:
-                            mainHelper.deleteStudentFromArray(student.getSSN());
+                            mainHelper.deleteStudentFromSSNTree(student.getSSN());
                             mainHelper.deleteStudentFromBST(student.getStudentNumber());
                             System.out.println("Student record deleted.");
                             going = false;
