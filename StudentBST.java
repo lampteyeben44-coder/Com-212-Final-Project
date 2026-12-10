@@ -144,8 +144,8 @@ public class StudentBST implements Serializable{
             traverse2(current.getLeft());
 
             Student s = current;
-
-            System.out.println("\n" + s.getStudentNumber() + "\t\t\t  |\t" + s.getLastName() + "\t\t\t|\t" + s.getSSN() + "\t|\t" + s.getAverageScore());
+            System.out.println("--------------------------------------------------------------------------------------------------------");
+            System.out.println( + s.getStudentNumber() + "\t\t\t  |\t" + s.getLastName() + "\t\t\t|\t" + s.getSSN() + "\t|\t" + s.getAverageScore());
 
             traverse2(current.getRight());
         }

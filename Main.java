@@ -161,7 +161,8 @@ public class Main{
 
     //handlePrintAllStudentsRecords
     public static void handlePrintAllStudentsRecords(MainHelper mainHelper) {
-        System.out.println("\t\tAll Students Records");
+        System.out.println("\t\t\t\tAll Students Records\n");
+        System.out.println("--------------------------------------------------------------------------------------------------------");
         mainHelper.printAllStudentsRecords();
     }
 
