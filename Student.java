@@ -1,7 +1,6 @@
 /*Final Project
  * Ayaan, Eb, Sophia
  */
-
 import java.io.*;
 
 public class Student implements Serializable{
