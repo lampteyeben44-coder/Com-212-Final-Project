@@ -185,7 +185,7 @@ public class Main{
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
-        mainHelper.viwBestIdea();
+        mainHelper.viewBestIdea();
     }
 
     //handleSellBestIdea
