@@ -9,13 +9,12 @@ public class MainHelper implements Serializable{
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
     private StudentArray studentArray;
-    private  int nextIdeaNumber = 0;
+    private  int nextIdeaNumber = 1;
 	private int ideaNumber;
 
 
     //constructor to instantiate the main classes
     public MainHelper(){
-        this.ideaNumber = nextIdeaNumber++;
         ideaList = new IdeaList();
         ideaHeap = new IdeaHeap();
         studentTree = new StudentBST();
@@ -24,6 +23,7 @@ public class MainHelper implements Serializable{
 
     //IdeaNumber method
     public int getIdeaNumber() {
+        this.ideaNumber = nextIdeaNumber++;
 		return ideaNumber;
 	}
 
@@ -89,7 +89,6 @@ public class MainHelper implements Serializable{
         ideaList.insert(idea);
         ideaHeap.insert(idea);
         studentArray.search(idea.getSSN()).addIdea(idea);
-        ideaNumber ++;
     }
 
     public Idea searchIdea(int ideaNumber){

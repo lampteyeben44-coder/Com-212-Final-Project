@@ -11,14 +11,12 @@ public class Idea implements Serializable{
 	private int ideaRating;
 	private Idea next;
 	
-	
 	//constructor to instantiate the variables
 	public Idea(int ideaNumber, int SSN, String desc, int rating) {
 		this.ideaNumber = ideaNumber;
 		submitterSSN = SSN;
 		description = desc;
 		ideaRating = rating;
-		
 	}
 	
 	//accessor and mutator methods
@@ -49,6 +47,7 @@ public class Idea implements Serializable{
 	public Idea getNext() {
 		return next;
 	}
+
 	public void setNext(Idea next) {
 		this.next = next;
 	}

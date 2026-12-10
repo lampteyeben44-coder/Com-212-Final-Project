@@ -13,7 +13,6 @@ import java.io.*;
 		n = 0;
 	}
 	 
-	
 	public boolean isEmptyHeap(){
 		// An empty heap has no elements, simply return if n is zero.
 		return n == 0;
@@ -68,10 +67,8 @@ import java.io.*;
 				h[i] = temp;
 				i = swap;
 			}
-			
 		}
 		return false;
-		
 	} 
 	
 	public void insert(Idea x){
@@ -94,13 +91,8 @@ import java.io.*;
 				i = (i-1)/2;
 			}
 		}
-
         else {
             System.out.println("Too many ideas in the database! Please sell one to make room");
         }
-		
-		
 	}
-
-	
 }
