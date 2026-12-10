@@ -31,12 +31,14 @@ import java.io.*;
 		return h[0];
 	}
 	 
-	public void deleteBest(){
+	public boolean deleteBest(){
 		// Check if n is less than or equal to 1, in which case it should be set to zero
-		if (n <= 1){
+		if (n == 0){
+			return true;
+		}
+		else if (n <= 1){
 			n = 0;
 		}
-		// Otherwise...
 		else{
 			// Swap the front and back element, decrement n by 1
 			int swap; // Used later to contain the child to swap with
@@ -66,9 +68,9 @@ import java.io.*;
 				h[i] = temp;
 				i = swap;
 			}
+			
 		}
-		
-
+		return false;
 		
 	} 
 	

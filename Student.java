@@ -1,8 +1,12 @@
 /*Final Project
  * Ayaan, Eb, Sophia
  */
+<<<<<<< HEAD
 
 import java.io.Serializable;
+=======
+import java.io.*;
+>>>>>>> 64b353e786d208d6227b9474d1d82b4392f30c6d
 public class Student implements Serializable{
 	private static final long serialVersionUID = 3L;
 	private String lastName;
@@ -77,7 +81,11 @@ public class Student implements Serializable{
 	public double getAverageScore(){
 		return lastTenIdeas.getAverageScore();
 		}
+<<<<<<< HEAD
 	
+=======
+
+>>>>>>> 64b353e786d208d6227b9474d1d82b4392f30c6d
 	public void addIdea(Idea idea){
 		lastTenIdeas.enqueue(idea);
 	}
