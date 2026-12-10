@@ -128,11 +128,17 @@ public class Main{
                     int choice = in.nextInt();
                     switch(choice){
                         case 1:
+                            System.out.println("\n==================================================================");
+                            System.out.println("\t\t\tEDIT LAST NAME");
+                            System.out.println("==================================================================\n");
                             System.out.println("Enter new last name: ");
                             String newLastName = in.next();
                             mainHelper.modifyStudentLastName(student, newLastName);
                             break;
                         case 2:
+                            System.out.println("\n==================================================================");
+                            System.out.println("\t\t\tEDIT EMAIL LOGIN");
+                            System.out.println("==================================================================\n");
                             System.out.println("Enter new email login: ");
                             String newEmailLogin = in.next();
                             mainHelper.modifyStudentEmailLogin(student, newEmailLogin);
@@ -244,6 +250,9 @@ public class Main{
 
     //handleDeleteIdeaFromRepository 
     public static void handleDeleteIdeaFromRepository(Scanner in, MainHelper mainHelper) {
+        System.out.println("\n==================================================================");
+        System.out.println("\t\tDELETE IDEA FROM REPOSITORY");
+        System.out.println("==================================================================\n");
         System.out.println("Enter idea number: ");
         int ideaNumber = in.nextInt();
         mainHelper.removeIdea(ideaNumber);
