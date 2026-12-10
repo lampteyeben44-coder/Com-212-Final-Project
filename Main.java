@@ -179,6 +179,10 @@ public class Main{
         }
         System.out.println("Enter idea rating: ");
         int ideaRating = in.nextInt();
+        while(ideaRating < 0 || ideaRating > 100){
+            System.out.println("Idea rating must be between 0 and 100. Please enter a valid rating: ");
+            ideaRating = in.nextInt();
+        }
         Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);
         mainHelper.submitNewIdea(idea);
     }
