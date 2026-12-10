@@ -110,7 +110,7 @@ public class Main{
         if(student != null){
             boolean going = true;
             while(going){
-                System.out.println("\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+                System.out.println("\n\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
                 System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Delete student record\n5. Return to main menu");
                 System.out.println("\nPlease enter your choice(1-5), then press enter: ");
                 try {
@@ -181,6 +181,7 @@ public class Main{
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
+        System.out.println("\t\tBest Idea for Sale");
         mainHelper.viewBestIdea();
     }
 

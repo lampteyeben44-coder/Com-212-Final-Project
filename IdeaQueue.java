@@ -42,7 +42,7 @@ public class IdeaQueue implements Serializable{
 		if (isEmpty()) {
 			System.out.println("The queue is empty.");
 		} else {
-			System.out.println("Ideas(Newest to Oldest):");
+			System.out.println("\t\tIdeas(Newest to Oldest)");
 			//use a counter variable instead of modifying tail itself
 			int temp = (tail + ideaArray.length -1) % ideaArray.length; 
 			for (int i = 0; i < n; i++) { 
