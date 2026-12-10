@@ -110,7 +110,7 @@ public class Main{
         if(student != null){
             boolean going = true;
             while(going){
-                System.out.println("\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
+                System.out.println("\n\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
                 System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Delete student record\n5. Return to main menu");
                 System.out.println("\nPlease enter your choice(1-5), then press enter: ");
                 try {
@@ -170,17 +170,30 @@ public class Main{
     public static void handleSubmitNewIdea(Scanner in, MainHelper mainHelper) {
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
-        System.out.println("Enter idea description(minimum 20 characters): ");
+        if(mainHelper.LookUpStudentBySSN(ssn) == null){
+            System.out.println("Please add the student first.");
+            return;
+        }
+        System.out.println("Enter idea description(20-100 characters): ");
         in.nextLine();
         String description = in.nextLine();
+        while(description.length() < 20 || description.length() > 100){
+            System.out.println("Description must be between 20 and 100 characters. Please enter a valid description: ");
+            description = in.nextLine();
+        }
         System.out.println("Enter idea rating: ");
         int ideaRating = in.nextInt();
+        while(ideaRating < 0 || ideaRating > 100){
+            System.out.println("Idea rating must be between 0 and 100. Please enter a valid rating: ");
+            ideaRating = in.nextInt();
+        }
         Idea idea = new Idea(mainHelper.getIdeaNumber(), ssn, description, ideaRating);
         mainHelper.submitNewIdea(idea);
     }
 
     //handleViewBestIdea
     public static void handleViewBestIdea(MainHelper mainHelper) {
+        System.out.println("\t\tBest Idea for Sale");
         mainHelper.viewBestIdea();
     }
 
