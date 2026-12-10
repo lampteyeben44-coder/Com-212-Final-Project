@@ -22,7 +22,10 @@ public class IdeaQueue implements Serializable{
 
 	// newestIdea() method returns the element at the tail which is the most recent idea added
 	public Idea newestIdea() {
-		return ideaArray[tail];
+		if (isEmpty()) {
+			return null;
+		}
+		return ideaArray[(tail + 9) % 10];
 	}
 
 	// enqueue() method adds an element to the end of the array and when the array is full, it wraps around to the beginning of the array and writes over the oldest element
