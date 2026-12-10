@@ -170,6 +170,10 @@ public class Main{
     public static void handleSubmitNewIdea(Scanner in, MainHelper mainHelper) {
         System.out.println("Enter submitter SSN: ");
         int ssn = in.nextInt();
+        if(mainHelper.LookUpStudentBySSN(ssn) == null){
+            System.out.println("Please add the student first.");
+            return;
+        }
         System.out.println("Enter idea description(20-100 characters): ");
         in.nextLine();
         String description = in.nextLine();
