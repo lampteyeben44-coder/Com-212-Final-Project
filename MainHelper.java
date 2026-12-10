@@ -8,7 +8,7 @@ public class MainHelper implements Serializable{
     private IdeaList ideaList;
     private IdeaHeap ideaHeap;
     private StudentBST studentTree;
-    private SSNBST studentSSNTree;
+    private SSNBST studentSSNTree = new SSNBST();
     private  int nextIdeaNumber = 1;
 	private int ideaNumber;
 
