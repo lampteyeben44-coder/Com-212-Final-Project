@@ -54,6 +54,11 @@ public class MainHelper implements Serializable{
         student.setEmailLogin(newEmailLogin);
     }
 
+    //delete student record by ssn
+    public void deleteStudentFromArray(int ssn){
+        studentArray.delete(ssn);
+    }
+
     //look up student email by student number
     public String LookUpStudentEmail(int studentNumber){
         Student student = studentTree.search(studentNumber);
@@ -72,7 +77,7 @@ public class MainHelper implements Serializable{
     }
 
     //delete student by student Number
-    public void deleteStudent(int studentNumber){
+    public void deleteStudentFromBST(int studentNumber){
         studentTree.delete(studentNumber);
     }
 

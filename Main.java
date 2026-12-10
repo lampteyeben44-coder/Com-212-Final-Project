@@ -111,8 +111,8 @@ public class Main{
             boolean going = true;
             while(going){
                 System.out.println("\t\tStudent\nLast name: " + student.getLastName() + "\nEmail login name: " + student.getEmailLogin() + "\nSSN: " + student.getSSN() + "\nAvg Rating: " + student.getAverageScore());
-                System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Return to main menu");
-                System.out.println("\nPlease enter your choice(1-3), then press enter: ");
+                System.out.println("\n1. Edit student last name\n2. Edit student email login\n3. View student last ten ideas\n4. Delete student record\n5. Return to main menu");
+                System.out.println("\nPlease enter your choice(1-5), then press enter: ");
                 try {
                     int choice = in.nextInt();
                     switch(choice){
@@ -130,6 +130,12 @@ public class Main{
                             mainHelper.viewStudentLastTenIdeas(student.getStudentNumber());
                             break;
                         case 4:
+                            mainHelper.deleteStudentFromArray(student.getSSN());
+                            mainHelper.deleteStudentFromBST(student.getStudentNumber());
+                            System.out.println("Student record deleted.");
+                            going = false;
+                            break;
+                        case 5:
                             going = false;
                             break;
                         default:
@@ -157,14 +163,6 @@ public class Main{
     public static void handlePrintAllStudentsRecords(MainHelper mainHelper) {
         System.out.println("\t\tAll Students Records");
         mainHelper.printAllStudentsRecords();
-    }
-
-    //handleDeleteStudent
-    public static void handleDeleteStudent(Scanner in, MainHelper mainHelper) {
-        System.out.println("Enter student number: ");
-        int studentNumber = in.nextInt();
-        mainHelper.deleteStudent(studentNumber);
-        System.out.println("Student with student number " + studentNumber + " has been deleted.");
     }
 
     //handleSubmitNewIdea
