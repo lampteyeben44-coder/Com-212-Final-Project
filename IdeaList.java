@@ -1,10 +1,10 @@
-// Stores all ideas as a linked list.
+/*
+This class implements a linked list to store all ideas that the user inputs
+This repository was implemented as a linked list to allow the storage of an indefinite number of ideas.
+The user can add and delete ideas from the list, and search for an idea by its idea number
+*/
 import java.io.*;
 
-// the method to get the number of the idea is called:
-// getIdeaNumber
-// The method to find the next iddea being pointed to is called:
-// getNext
 
 public class IdeaList implements Serializable{
 	// Create a pointer to the first value in the list, and a counter
