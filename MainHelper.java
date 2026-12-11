@@ -81,6 +81,13 @@ public class MainHelper implements Serializable{
         studentTree.delete(studentNumber);
     }
 
+    //deletestudent from both trees
+    public void deleteStudentRecord(int ssn, int studentNumber){
+        studentSSNTree.delete(ssn);
+        studentTree.delete(studentNumber);
+        
+    }
+
     //view student last ten ideas
     public void viewStudentLastTenIdeas(int studentNumber){
         Student student = studentTree.search(studentNumber);

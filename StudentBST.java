@@ -1,3 +1,10 @@
+//Final Project
+//Ayaan, Eb, Sophia
+/*This class implements a binary search tree with Student pointer and it also implements serializable so that its information can be stored and reused when the program is restarted. It creates two instance variables. One is an int and the other is a Student pointer.  
+To create an instance of this class, it no parameter and below is an example: 
+StudentBST objectName = new StudentBST()
+To call a method in this class follow this example: objectName.methodName() *some methods require parameters*
+*/
 import java.io.*;
 
 public class StudentBST implements Serializable{
@@ -5,23 +12,23 @@ public class StudentBST implements Serializable{
     private Student root;
     private int n;
 
-    // Initialising instance variables
+    //constructor to instantiate the variables
     public StudentBST() {
         root = null;
         n = 0;
     }
 
-    // Checks whether the tree is empty
+    // isEmpty() method takes no parameter, but returns a boolean to check whether the tree is empty
     public boolean isEmpty() {
         return root == null;
     }
 
-    // Returns the number of students
+    //length() metthod take no parameter, returns an int representing the number of students in the tree
     public int length() {
         return n;
     }
 
-    // Inserts a student into the BST
+    //insert() method takes a Student object as a parameter and inserts it in the tree based on student number
     public boolean insert(Student s) {
         int key = s.getStudentNumber();
 
@@ -52,7 +59,7 @@ public class StudentBST implements Serializable{
         return current;
     }
 
-    // Searches for a student using their student number
+    //search() method takes an integer as a parameter and returns a Student pointer pointing to the Student object which contains that int or null if that int is not found at the end of the search
     public Student search(int studentNumber) {
         Student current = root;
 
@@ -71,7 +78,7 @@ public class StudentBST implements Serializable{
     }
 
 
-    // Deletes a student using their student number
+    //delete() method takes an int as a parameter and removes the Student object with that int from the tree. Has a return type of Student
     public Student delete(int studNum) {
         Student s = search(studNum);
 
@@ -122,7 +129,7 @@ public class StudentBST implements Serializable{
         return current;
     }
 
-    // Prints students in ascending student-number order
+    //traverse() method takes no parameter, and prints students in the tree in ascending student number order 
     public void traverse() {
         System.out.printf("Student Number \t\t  |\tLast Name\t\t|\tSSN\t|\tAverage Score\n");
         traverse2(root);

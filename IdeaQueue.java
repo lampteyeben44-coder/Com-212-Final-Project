@@ -1,6 +1,11 @@
-/*Final Project
- * Ayaan, Eb, Sophia
- */
+//Final Project
+ // Ayaan, Eb, Sophia
+/*This class implements serializable so that its information can be stored and reused when
+the program is restarted. It creates 3 instances. 1 array of type Idea, and 2 integer variables
+To create an instance of this class, it takes No parameters and below is an example: 
+IdeaQueue objectName = new IdeaQueue()
+To call a method in this class follow this example: objectName.methodName() *some methods require parameters*
+*/
 import java.io.*;
 
 public class IdeaQueue implements Serializable{
@@ -9,18 +14,18 @@ public class IdeaQueue implements Serializable{
 	private int tail; //keeps track of next available index in the array to add a new element
 	private int n; // keep track of number of elements in the array
 
-	// constructor
+	// constructor to instantiate the variables
 	public IdeaQueue() {
 		this.tail = 0;
 		this.n = 0;
 	}
 
-	// isEmpty() method
+	// isEmpty() method takes no parameter, but returns a boolean
 	public boolean isEmpty() {
 		return n == 0;
 	}
 
-	// newestIdea() method returns the element at the tail which is the most recent idea added
+	// newestIdea() method takes no parameter, but returns the Idea object which was most recently added
 	public Idea newestIdea() {
 		if (isEmpty()) {
 			return null;
@@ -28,7 +33,7 @@ public class IdeaQueue implements Serializable{
 		return ideaArray[(tail + ideaArray.length - 1) % ideaArray.length]; // returns the most recent idea added
 	}
 
-	// enqueue() method adds an element to the end of the array and when the array is full, it wraps around to the beginning of the array and writes over the oldest element
+	// enqueue() method takes an Idea object as a parameter and adds it to the end of the array and when the array is full, it wraps around to the beginning of the array and writes over the oldest element. No return value
 	public void enqueue(Idea x) {
 		ideaArray[tail] = x;
 		tail = (tail + 1) % ideaArray.length; // wraps around to the beginning of the array when it reaches the end
@@ -37,7 +42,7 @@ public class IdeaQueue implements Serializable{
 		}
 	}
 
-	//printQueue() method prints elements in the queue from the most recent to the oldest
+	//printQueue() method prints takes no parameter. It printes Idea objects in the queue from the most recent to the oldest
 	public void printQueue() {
 		if (isEmpty()) {
 			System.out.println("The queue is empty.");
@@ -54,7 +59,7 @@ public class IdeaQueue implements Serializable{
 		}
 	}
 
-	//avegraeRating method
+	//getAverageScore() method takes no parameter, but returns a double
 	public double getAverageScore(){
 		double total = 0;
 		
