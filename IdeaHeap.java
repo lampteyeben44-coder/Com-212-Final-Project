@@ -1,4 +1,8 @@
-// Stores up to 511 ideas in order of quality, with the highest stored to the front/top
+/*
+This class implements a heap to store the top 511 ideas. The best idea is stored at the top/front, and can be called in constant time
+The best idea can be deleted, or sold, putting the next best idea in its stead.
+No more than 511 ideas can be added to the heap. If the user tries to do so, they will be informed that the heap is full.
+*/
 import java.io.*;
 
  public class IdeaHeap implements Serializable{
