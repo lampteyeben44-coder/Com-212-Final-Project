@@ -101,8 +101,16 @@ public class Main{
         String emailLogin = in.next();
         System.out.println("Enter student SSN: ");
         int ssn = in.nextInt();
+        while(String.valueOf(ssn).length() != 4){
+            System.out.println("SSN must be 4 digits. Please enter a valid SSN: ");
+            ssn = in.nextInt();
+        }
         System.out.println("Enter student number: ");
         int studentNumber = in.nextInt();
+        while(String.valueOf(studentNumber).length() != 4){
+            System.out.println("Student number must be 4 digits. Please enter a valid student number: ");
+            studentNumber = in.nextInt();
+        }
         Student student = new Student(lastName, emailLogin, ssn, studentNumber);
         mainHelper.addStudent(student);   
     } 
